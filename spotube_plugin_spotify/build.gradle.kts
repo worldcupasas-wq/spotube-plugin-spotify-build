@@ -35,7 +35,7 @@ plugins {
 
 spotubePlugin {
     name = "Spotify"
-    version = "1.2.0"
+    version = "1.2.1"
     apiVersion = "0.2.0"
     description = "Spotify metadata and scrobbling plugin for Spotube"
     author = "Sonic Liberation"

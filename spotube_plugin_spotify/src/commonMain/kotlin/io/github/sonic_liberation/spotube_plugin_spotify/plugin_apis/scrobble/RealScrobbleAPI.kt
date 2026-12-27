@@ -24,7 +24,23 @@ import org.spotube.plugin_interfaces.plugin_apis.scrobble.ScrobbleTrack
 class RealScrobbleAPI(
     private val client: SpotifyTrackPlaybackClient,
 ) : ScrobbleAPI {
-    override suspend fun scrobble(track: ScrobbleTrack) = client.scrobble(track)
+    override suspend fun scrobble(track: ScrobbleTrack) {
+        println(
+            "[SpotifyScrobble] received " +
+                "trackId=${track.trackId}, provider=${track.streamingProvider}, " +
+                "durationMs=${track.durationMs}"
+        )
+        try {
+            client.scrobble(track)
+            println("[SpotifyScrobble] reported successfully")
+        } catch (failure: Throwable) {
+            println(
+                "[SpotifyScrobble] failed " +
+                    "trackId=${track.trackId}: ${failure.message ?: failure::class.simpleName}"
+            )
+            throw failure
+        }
+    }
 
     /** The device is kept registered while the app runs; tear it down when the service closes. */
     override fun close() = client.close()
